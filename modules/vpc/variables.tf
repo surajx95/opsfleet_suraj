@@ -1,0 +1,3 @@
+variable "project_name" { type = string }
+variable "tags" { type = map(string) }
+variable "cidr" { type = string, default = "10.10.0.0/16" }

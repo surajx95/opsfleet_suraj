@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multiarch-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: multiarch
+  template:
+    metadata:
+      labels:
+        app: multiarch
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/arch
+                    operator: In
+                    values: ["arm64","amd64"]
+      containers:
+        - name: busybox
+          image: busybox
+          command: ["sleep", "3600"]

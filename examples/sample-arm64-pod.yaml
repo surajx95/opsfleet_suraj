@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: arm64-demo
+spec:
+  nodeSelector:
+    kubernetes.io/arch: arm64
+  containers:
+    - name: busybox
+      image: public.ecr.aws/ubuntu/ubuntu:22.04 # ensure arm64 variant available
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "128Mi"

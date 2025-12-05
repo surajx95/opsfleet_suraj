@@ -1,0 +1,15 @@
+apiVersion: karpenter.sh/v1alpha5
+kind: Provisioner
+metadata:
+  name: provisioner-arm64
+spec:
+  requirements:
+    - key: "kubernetes.io/arch"
+      operator: In
+      values: ["arm64"]
+  ttlSecondsAfterEmpty: 30
+  consolidation: true
+  limits:
+    resources:
+      cpu: "2000"
+  provider: {}
